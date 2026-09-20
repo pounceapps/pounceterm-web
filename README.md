@@ -4,8 +4,7 @@ The dedicated PounceTERM site: a full terminal-concept design (the site IS a
 terminal), an interactive simulation, and the complete wiki — positioned for
 developers doing agentic coding with Claude Code.
 
-**Status: the `pounceterm.com` custom domain is NOT attached yet.** The site
-serves from the workers.dev preview URL until the domain attach is approved.
+**Status: live on `pounceterm.com`** (custom domain attached; `www` too).
 
 ## Layout
 
@@ -29,9 +28,13 @@ serves from the workers.dev preview URL until the domain attach is approved.
 ## Dev & deploy
 
     npx wrangler dev          # local preview
-    git push                  # history
-    npx wrangler deploy       # LIVE — Workers Builds on-push is not firing;
-                              # always deploy manually, then curl-check.
+    git push                  # LIVE — Workers Builds deploys main on push
+                              # (connected 2026-09-19; runs `npx wrangler deploy`)
+    npx wrangler deploy       # manual deploy, still fine — use it if a build
+                              # fails or you need to publish without a commit
+
+Check the result either way: Cloudflare dashboard -> pounceterm-web -> Deployments,
+or curl the live domain for a string you just changed.
 
 Content rules: no emojis (inline SVG only); no personal hostnames, vaults,
 or emails anywhere (demo-host / build-box / work-enterprise are the fixtures);
