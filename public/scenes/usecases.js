@@ -1,13 +1,13 @@
 // Use-case scenes. Demo data only — never real hostnames, vaults, or emails.
 window.PT_SCENES = {
   fix: {
-    title: 'PounceTERM — claude-1',
-    tabs: ['claude-1'],
+    title: 'PounceTERM — retry fix',
+    tabs: ['Fix the flaky retry test'],
     steps: [
       { type: 'badge', text: 'Claude · work-enterprise', on: true },
       { type: 'type', text: 'the retry test is flaky on CI — find it and fix it' },
-      { type: 'out', lines: [['dim', '✳ reading internal/retry/backoff_test.go…'], ['dim', '✳ the jitter bound is off by one at the window edge'], ['amb', 'Claude wants to run: go test ./internal/retry   [Allow] [Deny]']], ms: 900 },
-      { type: 'out', lines: [['dim', 'Allow ⏎ — running still asks; reads never did.'], ['grn', 'ok  internal/retry  2.41s  (12 tests, 40 runs, 0 flakes)']], ms: 500 },
+      { type: 'out', lines: [['dim', '✳ reading internal/retry/backoff_test.go…'], ['dim', '✳ the jitter bound is off by one at the window edge'], ['amb', '  Bash(go test ./internal/retry)'], ['amb', '  Do you want to proceed?   ❯ 1. Yes   2. No']], ms: 900 },
+      { type: 'out', lines: [['dim', '1 ⏎ — running still asks; reads never did.'], ['grn', 'ok  internal/retry  2.41s  (12 tests, 40 runs, 0 flakes)']], ms: 500 },
       { type: 'out', lines: [['', 'switched to another tab meanwhile? the finish pinged you.']] },
     ],
   },
@@ -28,7 +28,7 @@ window.PT_SCENES = {
     tabs: ['build-box'],
     steps: [
       { type: 'type', text: 'ssh build-box' },
-      { type: 'out', lines: [['dim', 'connected over Tailscale (100.64.0.7) — reverse MCP tunnel up'], ['grn', 'steve@build-box:~$ claude']], ms: 600 },
+      { type: 'out', lines: [['dim', 'connected over Tailscale (100.64.0.7) — reverse MCP tunnel up'], ['grn', 'deploy@build-box:~$ claude']], ms: 600 },
       { type: 'badge', text: 'Claude', on: true },
       { type: 'out', lines: [['grn', '✳ Claude Code on build-box'], ['dim', 'it reaches PounceTERM through the tunnel: 127.0.0.1:7460 → your Mac'], ['amb', 'run_command still gates on THIS tab’s AI-control. Off by default.']], ms: 400 },
     ],
@@ -41,8 +41,8 @@ window.PT_SCENES = {
       { type: 'pout', pane: 'api', lines: [['grn', '✳ refactoring handlers…'], ['dim', 'claude · work-enterprise']], ms: 600 },
       { type: 'pout', pane: 'frontend', lines: [['grn', '✳ writing tests…'], ['dim', 'claude · work-enterprise']], ms: 600 },
       { type: 'pout', pane: 'infra', lines: [['grn', '✳ terraform plan…'], ['dim', 'claude · work-enterprise']], ms: 900 },
-      { type: 'pout', pane: 'infra', lines: [['amb', '⚠ needs you:'], ['amb', 'approve plan'], ['amb', '[Allow] [Deny]']], ms: 700 },
-      { type: 'badge', text: 'agents · 1 needs you', on: true },
+      { type: 'pout', pane: 'infra', lines: [['amb', '⚠ needs you:'], ['amb', 'terraform plan'], ['amb', '❯ 1. Yes  2. No']], ms: 700 },
+      { type: 'badge', text: '1 needs you', on: true },
       { type: 'pout', pane: 'api', lines: [['', 'still working —'], ['', 'a banner pinged you'], ['', 'for infra only.']], ms: 500 },
       { type: 'pout', pane: 'frontend', lines: [['grn', 'ok 34 tests']], ms: 400 },
     ],

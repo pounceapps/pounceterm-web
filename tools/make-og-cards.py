@@ -18,7 +18,7 @@ GREEN, AMBER, BLUE, INK, MUTE = '#4fd68c', '#e0a552', '#6aa9ff', '#eaf2ec', '#9f
 CARDS = [
     dict(out='og-home.png', strip='strip-home.png',
          lines=['The macOS terminal built', 'for <em>agentic coding</em>'],
-         chips=['reads are free', 'running asks first', 'one profile per org']),
+         chips=['reads are free', 'running asks first', 'tabs say what’s going on']),
     dict(out='og-claude.png', strip='strip-home.png',
          lines=['Start <em>Claude Code</em> in', 'any tab — even remote'],
          chips=['permission modes', 'profiles per org', 'MCP in one click']),
@@ -30,7 +30,7 @@ CARDS = [
          chips=['ship a fix', 'two orgs, one email', 'babysit three agents']),
     dict(out='og-docs.png', strip='strip-tiled.png',
          lines=['The whole manual —', '<em>in the app</em> and on the web'],
-         chips=['23 articles', 'searchable', 'no account needed']),
+         chips=['22 articles', 'searchable', 'no account needed']),
     dict(out='og-whatsnew.png', strip='strip-claude.png',
          lines=['What’s new in', '<em>PounceTERM</em>'],
          chips=['shipped often', 'brew upgrade', 'release notes']),
@@ -43,21 +43,27 @@ def esc(s):
 
 def headline(line, x, y):
     """One headline line; <em>…</em> switches to the accent colour."""
-    out, cur, accent = [], '', False
+    # One <text> per part: sips ignores the colour on a <tspan> and draws it black.
+    out, accent = [], False
     for part in line.replace('<em>', '\x01').replace('</em>', '\x01').split('\x01'):
         if part:
-            out.append(f'<tspan fill="{GREEN if accent else INK}">{esc(part)}</tspan>')
+            lead = len(part) - len(part.lstrip())   # sips drops leading spaces
+            x += lead * 25.285
+            part = part.lstrip()
+            out.append(f'<text x="{x:.1f}" y="{y}" fill="{GREEN if accent else INK}" xml:space="preserve" '
+                       f'font-family="Menlo" '
+                       f'font-size="42" font-weight="700">{esc(part)}</text>')
+            x += len(part) * 25.285
         accent = not accent
-    return (f'<text x="{x}" y="{y}" font-family="JetBrains Mono, SF Mono, Menlo, monospace" '
-            f'font-size="42" font-weight="700">{"".join(out)}</text>')
+    return "".join(out)
 
 
 def chip(text, x, y, color):
     w = 22 + len(text) * 10.2
-    return (f'<g><rect x="{x}" y="{y}" width="{w:.0f}" height="36" rx="18" fill="{color}18" '
+    return (f'<g><rect x="{x}" y="{y}" width="{w:.0f}" height="36" rx="18" fill="{color}" fill-opacity=".1" '
             f'stroke="{color}" stroke-opacity=".45"/>'
             f'<text x="{x + w / 2:.0f}" y="{y + 24}" text-anchor="middle" fill="{color}" '
-            f'font-family="JetBrains Mono, SF Mono, Menlo, monospace" font-size="16">{esc(text)}</text></g>'), w
+            f'font-family="Menlo" font-size="16">{esc(text)}</text></g>'), w
 
 
 def build(card):
@@ -88,7 +94,7 @@ def build(card):
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
-  <g font-family="JetBrains Mono, SF Mono, Menlo, monospace">
+  <g font-family="Menlo">
     <path d="M52 62 l16 14 -16 14" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linecap="round"/>
     <line x1="76" y1="90" x2="98" y2="90" stroke="{GREEN}" stroke-width="4" stroke-linecap="round"/>
     <text x="112" y="92" font-size="26" font-weight="700" fill="{INK}">Pounce<tspan fill="{GREEN}">TERM</tspan></text>

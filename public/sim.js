@@ -25,7 +25,7 @@
     ls: [
       ['grn', 'tabs/        groups/      splits/      broadcast'],
       ['grn', 'ssh/         vault/       sftp/        known-hosts'],
-      ['grn', 'claude/      profiles/    chat/        ai-control'],
+      ['grn', 'claude/      profiles/    notes/       ai-control'],
       ['grn', 'themes/      fonts/       sync/        stats'],
       ['dim', '20 features, 0 subscriptions'],
     ],
@@ -33,7 +33,7 @@
       ['dim', 'connecting to demo-host (100.64.0.7)…'],
       ['', 'Welcome to demo-host — Ubuntu 24.04 LTS'],
       ['dim', 'reverse MCP tunnel up: remote 127.0.0.1:7460 → this Mac'],
-      ['grn', 'steve@demo-host:~$'],
+      ['grn', 'you@demo-host:~$'],
     ],
     'start claude': [
       ['dim', '# in the app: right-click a tab → Start Claude here… → pick a profile'],
@@ -105,7 +105,7 @@
         tabs.appendChild(el('span', 'twin-tab' + (i === on ? ' on' : ''), n));
       });
     }
-    var tabNames = (scene && scene.tabs && scene.tabs.slice()) || ['zsh-1'];
+    var tabNames = (scene && scene.tabs && scene.tabs.slice()) || ['app'];
     setTabs(tabNames, 0);
 
     // Tiled mode: scene.tiled = ['api','frontend','infra'] renders the body as
@@ -184,7 +184,7 @@
       } else if (s.type === 'dialog') {
         var dlg = el('div', 'twin-dialog');
         var box = el('div', 'twin-dialog-box');
-        box.appendChild(el('div', 'twin-dialog-h', '\u2733 Start Claude in \u201czsh-1\u201d'));
+        box.appendChild(el('div', 'twin-dialog-h', '\u2733 Start Claude in \u201c' + tabNames[0] + '\u201d'));
         // The app's launch panel: colour is RISK on Permissions (green asks,
         // amber acts, red skips) and IDENTITY on the rest — a profile keeps
         // its colour here, in the list, and in the status bar.
@@ -257,6 +257,11 @@
         if (tabNames.indexOf(s.name) < 0) tabNames.push(s.name);
         setTabs(tabNames, tabNames.indexOf(s.name));
         timer = setTimeout(runStep, REDUCED ? 0 : 350);
+      } else if (s.type === 'rename') {
+        // The app renames a tab as its work changes; the first tab is Claude's.
+        tabNames[0] = s.name;
+        setTabs(tabNames, 0);
+        timer = setTimeout(runStep, REDUCED ? 0 : 350);
       } else if (s.type === 'badge') {
         badge.textContent = s.text;
         badge.className = 'twin-badge' + (s.on ? ' on' : '');
@@ -276,7 +281,7 @@
     function armPlayground() {
       if (input) return;
       inputLn = line(null, '');
-      inputLn.appendChild(el('span', 'prm', 'steve@mac ❯ '));
+      inputLn.appendChild(el('span', 'prm', 'you@mac ❯ '));
       input = el('input', 'sim-input');
       input.setAttribute('aria-label', 'try a command — type help');
       input.autocapitalize = 'off'; input.autocomplete = 'off'; input.spellcheck = false;
@@ -287,7 +292,7 @@
         if (e.key !== 'Enter') return;
         var cmd = input.value.trim().toLowerCase();
         input.value = '';
-        var echo = el('div', 'ln'); echo.appendChild(el('span', 'prm', 'steve@mac ❯ ')); echo.appendChild(el('span', '', cmd));
+        var echo = el('div', 'ln'); echo.appendChild(el('span', 'prm', 'you@mac ❯ ')); echo.appendChild(el('span', '', cmd));
         body.insertBefore(echo, inputLn);
         if (!cmd) return;
         if (cmd === 'clear') { body.querySelectorAll('.ln').forEach(function (n) { if (n !== inputLn) n.remove(); }); return; }
@@ -326,7 +331,7 @@
         clearTimeout(timer); paused = false; done = false; stepIx = 0;
         pause.innerHTML = SVG_PAUSE;
         body.innerHTML = ''; input = null; inputLn = null;
-        tabNames = (scene.tabs && scene.tabs.slice()) || ['zsh-1'];
+        tabNames = (scene.tabs && scene.tabs.slice()) || ['app'];
         setTabs(tabNames, 0);
         badge.textContent = 'AI off'; badge.className = 'twin-badge';
         runStep();

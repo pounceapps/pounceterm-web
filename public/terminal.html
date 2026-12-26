@@ -15,12 +15,12 @@
 <meta property="og:image" content="https://pounceterm.com/og/og-terminal.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A path in terminal output with the right-click path menu open">
+<meta property="og:image:alt" content="Three Claude Code sessions tiled side by side in PounceTERM">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PounceTERM terminal features">
 <meta name="twitter:description" content="A serious terminal manager first — agents second.">
 <meta name="twitter:image" content="https://pounceterm.com/og/og-terminal.png">
-<meta name="twitter:image:alt" content="A path in terminal output with the right-click path menu open">
+<meta name="twitter:image:alt" content="Three Claude Code sessions tiled side by side in PounceTERM">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -44,6 +44,12 @@
   <section class="sec-card" id="tabs"><h2 class="prompt-h">Tabs, color groups, tiled splits, broadcast</h2>
   <p>Local shells and SSH side by side, named and colored. Put related terminals in a <b>color group</b>: expand it as tabs, or tile it into fixed split layouts (2–5 panes) that scale with the window. <b>Broadcast</b> types one command into every terminal in a group — armed with a confirm, amber-bannered while live, auto-disarmed when the group shrinks. ⌘F searches the scrollback.</p>
   <p class="doclink">Read the docs → <a href="/docs#tab-groups">Tab groups</a> · <a href="/docs#shortcuts">Keyboard shortcuts</a></p>
+
+  </section>
+  <section class="sec-card" id="find"><h2 class="prompt-h">Find it, and pick up where you left off</h2>
+  <p>The New screen lists your recent Claude sessions and servers, newest first. One search box (⌘K) looks through open tabs, servers and every saved Claude session, including what you asked in it. Right-click a server to pin it.</p>
+  <p>Quit, update or restart, and your tabs come back where they were. The first launch shows you around in five short steps; skip it whenever you like.</p>
+  <p class="doclink">Read the docs → <a href="/docs#tab-names">Tab names, and finding things</a></p>
 
   </section>
   <section class="sec-card" id="ssh"><h2 class="prompt-h">SSH with an encrypted vault</h2>
@@ -74,7 +80,7 @@
 
   </section>
   <section class="sec-card" id="sync"><h2 class="prompt-h">Your setup, on every Mac</h2>
-  <p>Settings → Sync pushes your AI keys, theme, and fonts into a <a href="https://1password.com" target="_blank" rel="noopener">1Password</a> vault you choose (via the <a href="https://developer.1password.com/docs/cli/" target="_blank" rel="noopener">1Password CLI</a>); another Mac pulls them out with a masked, pick-what-applies diff. 1Password does the encryption and the syncing — PounceTERM never runs its own cloud.</p>
+  <p>Settings → Sync pushes your theme and fonts into a <a href="https://1password.com" target="_blank" rel="noopener">1Password</a> vault you choose (via the <a href="https://developer.1password.com/docs/cli/" target="_blank" rel="noopener">1Password CLI</a>); another Mac pulls them out with a masked, pick-what-applies diff. 1Password does the encryption and the syncing — PounceTERM never runs its own cloud.</p>
   <p class="doclink">Read the docs → <a href="/docs#sync-1password">Sync with 1Password</a></p>
 
   </section>
@@ -88,15 +94,20 @@
   <h2 class="prompt-h">screencapture — in the app</h2>
   <div class="frow">
     <figure class="shot"><img src="/shots/path-menu.png" alt="A path in terminal output underlined, with the right-click menu open: Preview here, Open with default app, Reveal in Finder, Edit in PouncePad, Copy path" loading="lazy" width="1600" height="1028"><figcaption>right-click a path Claude printed — preview, open, reveal, edit, copy</figcaption></figure>
-    <figure class="shot"><img src="/shots/tiled.png" alt="Three terminals tiled in one colour group: a passing Go test run, coloured git status and log, and a Claude Code session" loading="lazy" width="1600" height="942"><figcaption>one colour group, tiled — tests, git, and Claude at once</figcaption></figure>
+    <figure class="shot"><img src="/shots/tiled.png" alt="Three Claude Code sessions tiled in one colour group: one writing a test, one finished, and one asking to run npm test" loading="lazy" width="1600" height="1028"><figcaption>one colour group, tiled — three agents at once</figcaption></figure>
   </div>
   <div class="frow">
-    <figure class="shot"><img src="/shots/themes.png" alt="The Themes settings page: seventeen theme preview cards from Rider Dark and Dracula to Homebrew, Retro Terminal, and Amber" loading="lazy" width="1600" height="1028"><figcaption>Themes — pick by preview, applies instantly</figcaption></figure>
+    <figure class="shot"><img src="/shots/themes.png" alt="The Themes settings page: theme preview cards from Rider Dark and Dracula to Homebrew, Retro Terminal, and Sabertooth" loading="lazy" width="1600" height="1028"><figcaption>Themes — pick by preview, applies instantly</figcaption></figure>
     <figure class="shot"><img src="/shots/sync.png" alt="The Sync settings page: Connect to 1Password, vault choice, Share AI keys, and Push/Pull/Reset buttons" loading="lazy" width="1600" height="1028"><figcaption>Sync — your setup, pushed to 1Password</figcaption></figure>
   </div>
 
+  <div class="frow">
+    <figure class="shot"><img src="/shots/welcome.png" alt="The welcome, step 2 of 5: Pick a look, with four themes, text size, and Skip, Back and Continue" loading="lazy" width="1600" height="1028"><figcaption>the welcome — five short steps, or Skip</figcaption></figure>
+    <figure class="shot"><img src="/shots/settings.png" alt="Settings, Preferences: default folder, Reopen tabs on relaunch, Confirm quit, Copy on select, and notifications" loading="lazy" width="1600" height="1028"><figcaption>Settings — one line for each choice</figcaption></figure>
+  </div>
+
   <h2 class="prompt-h">Install it</h2>
-  <code class="brewline">brew tap <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceterm</b></code>
+  <code class="brewline">brew trust <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceapps/tap/pounceterm</b></code>
   <p class="doclink">Native Wails app · notarized · updates via <code>brew upgrade</code> · also on <a href="https://github.com/pounceapps/downloads/releases" target="_blank" rel="noopener">GitHub releases</a>.</p>
 
 </div></main>

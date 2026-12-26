@@ -29,9 +29,8 @@ const { ARTICLES, renderArticleHtml } = await import(pathToFileURL(join(tmp, 'wi
 // ---- docs fragment ------------------------------------------------------
 // Sidebar groups (every article must appear exactly once — verified below).
 const GROUPS = [
-  ['Claude & agents', ['start-claude', 'claude-profiles', 'ai-control', 'chat', 'preview-tab', 'session-stats', 'relay', 'notifications']],
-  ['Remote & connections', ['remote-mcp', 'tailscale', 'hosts-identities', 'host-keys', 'sftp', 'copy-remote']],
-  ['AI setup', ['ai-provider', 'import-ai', 'mcp-security']],
+  ['Claude & agents', ['start-claude', 'claude-profiles', 'ai-control', 'tab-names', 'notes', 'preview-tab', 'session-stats', 'relay', 'notifications']],
+  ['Remote & connections', ['remote-mcp', 'tailscale', 'hosts-identities', 'host-keys', 'sftp', 'copy-remote', 'mcp-security']],
   ['Settings & sync', ['settings', 'appearance', 'sync-1password']],
   ['Reference', ['tab-groups', 'history-privacy', 'shortcuts']],
 ];

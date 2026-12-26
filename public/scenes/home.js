@@ -3,8 +3,8 @@
 // real command Start Claude types, the real profile banner the app prints,
 // and Claude Code's real permission-prompt shape. Narration = shell comments.
 window.PT_HOME_SCENE = {
-  title: 'PounceTERM — zsh-1',
-  tabs: ['zsh-1'],
+  title: 'PounceTERM — app',
+  tabs: ['app'],
   steps: [
     { type: 'out', lines: [['dim', '# right-click this tab → Start Claude here…']], ms: 1100 },
     {
@@ -17,10 +17,11 @@ window.PT_HOME_SCENE = {
       ], ms: 700,
     },
     { type: 'out', lines: [['dim', '── PounceTERM · Claude profile: work-enterprise — if asked to log in, sign in as the account/org THIS profile is for ──']], ms: 700 },
-    { type: 'tab', name: 'claude-1' },
-    { type: 'badge', text: 'Claude · work-enterprise', on: true },
+        { type: 'badge', text: 'Claude · work-enterprise', on: true },
     { type: 'out', lines: [['grn', '✳ Welcome to Claude Code']], ms: 800 },
     { type: 'type', text: 'fix the flaky retry test and run the suite' },
+    { type: 'rename', name: 'Fix the flaky retry test' },
+    { type: 'out', lines: [['dim', '# the tab now says what Claude is doing.']], ms: 500 },
     {
       type: 'out', lines: [
         ['dim', '✳ Reading internal/retry/backoff_test.go…'],
@@ -31,8 +32,11 @@ window.PT_HOME_SCENE = {
       type: 'out', lines: [
         ['amb', '  Bash(go test ./internal/retry/…)'],
         ['amb', '  Do you want to proceed?   ❯ 1. Yes   2. No'],
-      ], ms: 1200,
+      ], ms: 500,
     },
+    { type: 'rename', name: 'Fix the flaky retry test · needs you' },
+    { type: 'out', lines: [['dim', '# waiting for you, so the tab says so.']], ms: 1200 },
+    { type: 'rename', name: 'Fix the flaky retry test' },
     {
       type: 'out', lines: [
         ['dim', '# reads and edits were free — running asked first. That gate is yours.'],

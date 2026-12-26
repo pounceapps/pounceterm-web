@@ -20,12 +20,12 @@
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1200">
 <meta property="og:video:height" content="546">
-<meta property="og:image:alt" content="A path in PounceTERM’s terminal, underlined, with its right-click menu open: Preview here, Open with default app, Reveal in Finder, Edit in PouncePad, Copy path">
+<meta property="og:image:alt" content="Three Claude tabs named for their work; one says needs you">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PounceTERM — the macOS terminal built for agentic coding">
 <meta name="twitter:description" content="Start Claude in any tab. You hold the gate. Work and personal profiles, side by side.">
 <meta name="twitter:image" content="https://pounceterm.com/og/og-home.png">
-<meta name="twitter:image:alt" content="A path in PounceTERM’s terminal, underlined, with its right-click menu open: Preview here, Open with default app, Reveal in Finder, Edit in PouncePad, Copy path">
+<meta name="twitter:image:alt" content="Three Claude tabs named for their work; one says needs you">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -48,7 +48,7 @@
 
   <div id="sim-slot" style="margin-top:26px"></div>
 
-  <code class="brewline">brew tap <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceterm</b></code>
+  <code class="brewline">brew trust <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceapps/tap/pounceterm</b></code>
   <p class="doclink">Native Wails app · notarized by Apple · no subscription, no accounts, no telemetry. Also on <a href="https://github.com/pounceapps/downloads/releases" target="_blank" rel="noopener">GitHub releases</a>.</p>
 
   <div class="pitch">
@@ -58,7 +58,7 @@
     </div>
     <div class="t-card">
       <h3>you hold the gate</h3>
-      <p>Claude can read the screen and draft commands into your input line. Executing is different: it needs the per-tab <b>AI-control</b> toggle, off by default, that only a human can flip. In the chat, approvals are inline Allow/Deny cards; in a terminal, Claude's own prompt asks.</p>
+      <p>Claude can read the screen and draft commands into your input line. Executing is different: it needs the per-tab <b>AI-control</b> toggle, off by default, that only a human can flip. Claude Code's own permission prompts still ask, right in the terminal.</p>
     </div>
     <div class="t-card">
       <h3>work + personal, side by side</h3>
@@ -72,7 +72,9 @@
     <a class="t-card" href="/claude#start"><h4>Start Claude anywhere</h4><p>One click, any tab, local or remote — model, profile, permissions, MCP.</p></a>
     <a class="t-card" href="/claude#profiles"><h4>Claude profiles</h4><p>Separate logins and orgs per tab. Same email, many organizations — no relogging.</p></a>
     <a class="t-card" href="/claude#gate"><h4>AI-control gate</h4><p>Suggest vs act is a hard, per-tab, human-only switch. Off by default.</p></a>
-    <a class="t-card" href="/claude#chat"><h4>Sidebar chat</h4><p>Ask about the terminal you're looking at; approve tools inline; Markdown &amp; Mermaid.</p></a>
+    <a class="t-card" href="/claude#tabs"><h4>Tabs that say what's going on</h4><p>What Claude is working on, in the tab. "needs you" when it's waiting for an answer.</p></a>
+    <a class="t-card" href="/claude#notes"><h4>Notes</h4><p>Write to any of your assistants from one panel, and let them write to each other.</p></a>
+    <a class="t-card" href="/terminal#find"><h4>Tabs that come back</h4><p>Restart or update, and your tabs return. Each Claude picks up its conversation.</p></a>
     <a class="t-card" href="/claude#tunnel"><h4>Remote MCP tunnel</h4><p>Claude on your server reaches PounceTERM through an automatic SSH reverse forward.</p></a>
     <a class="t-card" href="/claude#preview"><h4>Markdown preview</h4><p>⌘-click the plan Claude just wrote — rendered with Mermaid, live-reloading, read-only.</p></a>
     <a class="t-card" href="/claude#stats"><h4>Session Stats</h4><p>Open time, output charts, process tree, and which Claude profile runs where.</p></a>
@@ -82,7 +84,7 @@
     <a class="t-card" href="/terminal#copy"><h4>Copy &amp; path links</h4><p>OSC 52 lands in your Mac clipboard; every real path underlines — ⌘-click, or right-click for the menu.</p></a>
     <a class="t-card" href="/terminal#history"><h4>History you control</h4><p>Delete a command everywhere it lives — ours and your shell's — or make a tab private.</p></a>
     <a class="t-card" href="/terminal#themes"><h4>Themes &amp; every font</h4><p>Phosphor to pastel, plus every monospace font installed on your Mac.</p></a>
-    <a class="t-card" href="/terminal#sync"><h4>1Password sync</h4><p>Push AI keys, theme, and fonts to a vault; pull them on your other Mac.</p></a>
+    <a class="t-card" href="/terminal#sync"><h4>1Password sync</h4><p>Push your theme and fonts to a vault; pull them on your other Mac.</p></a>
   </div>
 
   <h2 class="prompt-h">cat use-cases | head -3</h2>
@@ -104,10 +106,10 @@
   </div>
 
   <h2 class="prompt-h">screencapture — the real thing</h2>
-  <figure class="shot">
-    <img src="/shots/hero.png" alt="PounceTERM's launch screen — search hosts or tabs, new local terminal, add host" width="1600" height="1028">
-    <figcaption>the launch screen — where do you want to go?</figcaption>
-  </figure>
+  <div class="frow">
+    <figure class="shot"><img src="/shots/hero.png" alt="The New screen: one search box for tabs, servers and Claude sessions, two pinned servers, and four recent Claude sessions to pick up" loading="lazy" width="1600" height="1028"><figcaption>pick up where you left off — one search for tabs, servers and sessions</figcaption></figure>
+    <figure class="shot"><img src="/shots/needs.png" alt="Three Claude tabs named for their work. Fix the checkout total says needs you, and Claude is asking to run npm test." loading="lazy" width="1600" height="1028"><figcaption>three agents — and the one that needs you</figcaption></figure>
+  </div>
 
 </div></main>
 

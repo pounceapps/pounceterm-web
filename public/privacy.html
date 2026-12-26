@@ -25,7 +25,7 @@
 <main><div class="wrap" style="max-width:820px">
   <h1>Privacy Policy</h1>
   <p class="sub">PounceTERM is <b>local-first</b>. It runs entirely on your Mac. No accounts, no analytics, no telemetry, and no PounceApps server your data passes through.</p>
-  <p class="doclink">Last updated: 10 August 2026</p>
+  <p class="doclink">Last updated: 26 December 2026</p>
 
   <h2 class="prompt-h">What we collect</h2>
   <p><b>Nothing.</b> PounceApps does not operate any server that receives your data. We do not collect personal information, usage analytics, crash telemetry, or a device identifier. There is no sign-in.</p>
@@ -34,10 +34,13 @@
   <p>SSH hosts, identities, passwords, snippets, and known host keys are stored in an encrypted vault on your Mac (AES-256-GCM, key in your macOS Keychain). Your ssh-agent and key files are used in place — never copied or uploaded. Terminal sessions run between your Mac and hosts you choose; nothing about them is sent to us.</p>
 
   <h2 class="prompt-h">Claude Code &amp; AI providers</h2>
-  <p>PounceTERM launches Claude Code as a local process under <b>your</b> Claude login; conversations are handled under Anthropic's terms and privacy policy. Claude profiles are folders on your Mac — PounceTERM never touches or transmits their credentials. If you configure a direct AI provider for the sidebar chat, your prompts and terminal context go <b>directly to the provider you choose</b> (OpenAI, Anthropic, Google, a gateway, or a fully local Ollama model) and are handled under that provider's policy. PounceApps does not proxy, log, or store these requests.</p>
+  <p>PounceTERM launches Claude Code as a local process under <b>your</b> Claude login; conversations are handled under Anthropic's terms and privacy policy. Claude profiles are folders on your Mac — PounceTERM never touches or transmits their credentials. Version 0.11.0 removed the sidebar chat that could use other AI providers. In older versions, if you set one up, your prompts and terminal context go <b>directly to the provider you choose</b> and are handled under that provider's policy. AI keys you saved then stay encrypted on your Mac. PounceApps does not proxy, log, or store any of this.</p>
+
+  <h2 class="prompt-h">Notes</h2>
+  <p>The Notes panel shows notes kept on your Mac by PounceMCP, a separate app you can choose to install. See the <a href="https://pouncemcp.com/privacy" target="_blank" rel="noopener">PounceMCP privacy page</a>.</p>
 
   <h2 class="prompt-h">1Password sync</h2>
-  <p>Settings sync is optional and uses <b>your</b> 1Password account via the official CLI. What you push (AI keys, theme, fonts) is encrypted and stored by 1Password under their policies; PounceApps never sees it.</p>
+  <p>Settings sync is optional and uses <b>your</b> 1Password account via the official CLI. What you push (theme, fonts, and any AI keys you saved earlier) is encrypted and stored by 1Password under their policies; PounceApps never sees it.</p>
 
   <h2 class="prompt-h">The built-in MCP server</h2>
   <p>PounceTERM's Model Context Protocol server listens on your local machine (localhost) so agents you run locally can drive the app; for SSH sessions an optional reverse tunnel binds the <em>remote host's</em> localhost. It is not exposed to the internet by PounceTERM, and a bearer token can be required on shared hosts.</p>
