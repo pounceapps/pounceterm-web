@@ -54,6 +54,9 @@ img { max-width: 100%; height: auto; display: block; border-radius: var(--radius
   border-bottom: 1px solid var(--border);
 }
 .nav-in { max-width: 1060px; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; gap: 4px; height: 54px; overflow-x: auto; }
+.nav-family { display: flex; align-items: center; margin-right: 10px; flex-shrink: 0; }
+.nav-family img { width: 24px; height: 24px; display: block; }
+.nav-family:hover { opacity: .85; }
 .nav-brand { display: flex; align-items: center; gap: 8px; margin-right: 14px; white-space: nowrap; font-weight: 700; color: var(--ink); }
 .nav-brand:hover { text-decoration: none; }
 .nav-brand .p { color: var(--ink); } .nav-brand .a { color: var(--green); }
@@ -203,6 +206,9 @@ footer .cols { display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 18px; }
 footer b { color: var(--ink-dim); display: block; margin-bottom: 6px; }
 footer a { color: var(--ink-mute); display: block; padding: 1.5px 0; }
 footer a:hover { color: var(--green-hi); }
+footer .family { margin-bottom: 14px; }
+footer .family p { margin: 4px 0; }
+footer .family a { display: inline; padding: 0; }
 footer .fine { border-top: 1px solid var(--border); padding-top: 14px; }
 footer .fine::before { content: "\276F "; color: var(--green); }
 
