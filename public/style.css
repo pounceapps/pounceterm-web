@@ -2,23 +2,30 @@
    PounceTERM-green phosphor on near-black, mono everywhere, window chrome,
    tab-strip nav, ❯ prompt markers. No frameworks, no webfonts, no emojis. */
 
+/* pounceterm.com. The shared Pounce tokens (roadmap guides/pounce-look-and-feel.md), the same as pounceask.com and
+   pounceapps.com: light and dark follow the Mac, the system font for text, New York for headlines, and real
+   screenshots of the app. The old names (--ink, --green…) stay as aliases so every page keeps working. */
 :root {
-  --bg: #0a0f0c;
-  --panel: #0f1712;
-  --panel2: #131e17;
-  --ink: #c9e8d2;
-  --ink-dim: #8fb89c;
-  --ink-mute: #5d7a67;
-  --green: #34d374;
-  --green-hi: #7ee787;
-  --amber: #e8a44c;
-  --red: #e05252;
-  --blue: #56ccf2;
-  --border: #1d2b22;
-  --border-hi: #2c4234;
-  --radius: 8px;
-  --mono: ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Mono", monospace;
+  --bg: #f5f7fa; --panel: #fff; --panel2: #eef2f6;
+  --ink: #0f141a; --ink-dim: #464f5c; --ink-mute: #5b6472;
+  --green: #0e7490; --green-hi: #0e7490; --accent: #0e7490; --accent-ink: #fff; --accent-soft: #dff4f9;
+  --amber: #b45309; --red: #c62828; --blue: #2563eb; --brand-red: #dc2626;
+  --border: #dbe2ea; --border-hi: #c9d3de;
+  --shadow: 0 1px 2px rgba(15,20,26,.05), 0 10px 30px rgba(15,20,26,.08);
+  --radius: 12px;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --read: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  color-scheme: light dark;
 }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0b0e12; --panel: #151b23; --panel2: #1b2330;
+  --ink: #e9edf3; --ink-dim: #bcc4cf; --ink-mute: #9aa4b2;
+  --green: #28d3ee; --green-hi: #7ee7f7; --accent: #28d3ee; --accent-ink: #04161b; --accent-soft: #0f2a33;
+  --amber: #fbbf24; --red: #ff6b6b; --brand-red: #ef4444;
+  --border: #232c38; --border-hi: #2f3a49;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 32px rgba(0,0,0,.4);
+} }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
@@ -301,3 +308,84 @@ figure.shot-dialog img { box-shadow: 0 22px 70px rgba(0, 0, 0, .55); }
 .twin-dialog-btn { border: 1px solid var(--border-hi); border-radius: 6px; padding: 3px 12px; color: var(--ink-dim); }
 .twin-dialog-btn.go { background: #2f81f7; border-color: #2f81f7; color: #fff; transition: transform .12s, filter .12s; }
 .twin-dialog-btn.go.press { transform: scale(.94); filter: brightness(1.25); }
+
+
+/* ---- The shared Pounce look, over the old terminal-concept rules (2027) ----------------------------------------- */
+body { font: 17px/1.6 var(--sans); }
+body::before { content: none; }
+::selection { background: var(--accent-soft); }
+.wrap, .nav-in { max-width: 1120px; }
+.nav { background: color-mix(in srgb, var(--bg) 92%, transparent); }
+.nav-in { height: 60px; gap: 6px; }
+.nav-brand { font-size: 19px; }
+.nav-brand .p { color: var(--accent); } .nav-brand .a { color: var(--brand-red); }
+.nav-brand svg { stroke: var(--accent); }
+.nav-tab { font-size: 15px; color: var(--ink-dim); text-transform: capitalize; }
+.nav-tab.active { color: var(--ink); background: transparent; border-color: transparent; text-decoration: underline;
+  text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.nav-tab.active::before, .nav-tab.active::after { content: none; }
+.nav-help { background: var(--accent); color: var(--accent-ink) !important; border-color: var(--accent); border-radius: 999px; font-weight: 600; }
+.nav-help:hover { background: var(--accent); filter: brightness(1.07); }
+main { padding-top: 100px; }
+h1 { font-family: var(--read); font-weight: 700; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.06; letter-spacing: -.015em; }
+h1 .g { color: var(--accent); }
+.blink { display: none; }
+.sub { font-size: clamp(18px, 2vw, 21px); max-width: 60ch; }
+.prompt-h, article.doc h2, .wn h2 { font-family: var(--read); font-weight: 700; }
+.prompt-h { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.15; margin: 64px 0 10px; }
+.prompt-h::before, .t-card h4::before, .pitch h3::before, figure.shot figcaption::before, article.doc h2::before,
+article.doc h3::before, footer .fine::before, .lb-cap::before, .brewline::before, .twin-pane-h::before { content: none; }
+.t-card, .sec-card { border-radius: 14px; box-shadow: var(--shadow); font-size: 15.5px; padding: 18px 20px; }
+.t-card h4, .t-card h3 { font-size: 17px; color: var(--ink); }
+.t-card p, .sec-card p { color: var(--ink-dim); font-size: 15.5px; }
+.t-card:hover { border-color: var(--accent); }
+.pitch h3 { font-family: var(--read); font-size: 21px; color: var(--ink); }
+.sec-card .prompt-h { font-size: 21px; }
+.brewline { font: 14px var(--mono); color: var(--ink); background: var(--panel); border-color: var(--border); }
+.brewline b { color: var(--accent); }
+.doclink { font-size: 14.5px; }
+figure.shot img { border-color: var(--border); box-shadow: var(--shadow); border-radius: 12px; }
+figure.shot figcaption { font-size: 14px; }
+.case-points li, article.doc p, article.doc li, .wn li { font-size: 16px; }
+article.doc h3 { color: var(--ink); font-size: 17px; }
+article.doc pre, .docs-search { font-family: var(--mono); }
+.docs-search { font-size: 15px; }
+.docs-side { font-size: 14.5px; }
+.wn-badge { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.copy-btn.copied { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+footer { font-size: 14px; }
+.lb { background: rgba(8, 12, 16, .9); }
+
+/* ---- the new home page ---------------------------------------------------------------------------------------- */
+.hero2 { text-align: center; padding: 20px 0 10px; }
+.hero2 .eyebrow, .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.hero2 h1 { max-width: 20ch; margin: 0 auto 16px; }
+.hero2 .sub { margin: 0 auto 24px; }
+.hero2 .icon { width: 120px; height: 120px; margin: 0 auto 18px; border-radius: 27px; box-shadow: 0 14px 34px rgba(15,20,26,.25); }
+.cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 0 0 18px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 11px; font-weight: 600; font-size: 16px;
+  border: 1px solid var(--border-hi); color: var(--ink); background: var(--panel); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.hero2 .brewline { display: inline-block; max-width: 100%; margin: 4px auto 8px; }
+.hero-vid { margin: 34px auto 0; max-width: 1060px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #000; }
+.hero-vid video, .hero-vid img { width: 100%; height: auto; display: block; border-radius: 0; }
+.cap { text-align: center; color: var(--ink-mute); font-size: 14px; margin-top: 10px; }
+.band { background: var(--panel); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 10px 0 46px; margin: 56px 0 0; }
+@media (prefers-color-scheme: dark) { .band { background: #0f141a; } }
+.band .prompt-h { margin-top: 44px; }
+.row2 { display: grid; grid-template-columns: 1fr 1.35fr; gap: 44px; align-items: center; margin: 46px 0; }
+.row2.rev > :first-child { order: 2; }
+@media (max-width: 860px) { .row2, .row2.rev > :first-child { grid-template-columns: 1fr; order: 0; } }
+.row2 h3 { font-family: var(--read); font-size: clamp(24px, 3vw, 32px); line-height: 1.15; margin: 0 0 10px; }
+.row2 p { color: var(--ink-dim); margin-bottom: 12px; }
+.row2 ul { padding-left: 20px; color: var(--ink-dim); margin-bottom: 12px; }
+.row2 figure { margin: 0; }
+.book { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px; box-shadow: var(--shadow); margin-top: 56px; }
+.book img { width: 150px; border-radius: 4px; box-shadow: 0 14px 30px rgba(15,20,26,.25); }
+.book h2 { font-family: var(--read); font-size: clamp(24px, 3vw, 32px); margin-bottom: 8px; }
+.book p { color: var(--ink-dim); margin-bottom: 14px; }
+.book .cta-row { justify-content: flex-start; margin: 0; }
+@media (max-width: 700px) { .book { grid-template-columns: 1fr; } }

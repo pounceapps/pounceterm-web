@@ -15,11 +15,6 @@
 <meta property="og:image" content="https://pounceterm.com/og/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:video" content="https://pounceterm.com/media/pounceterm-tour.mp4">
-<meta property="og:video:secure_url" content="https://pounceterm.com/media/pounceterm-tour.mp4">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="1200">
-<meta property="og:video:height" content="546">
 <meta property="og:image:alt" content="Three Claude tabs named for their work; one says needs you">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PounceTERM — the macOS terminal built for agentic coding">
@@ -42,78 +37,123 @@
   <a class="nav-tab nav-help" href="/docs">help</a>
 </div></nav>
 
-<main><div class="wrap">
+<main>
+<div class="wrap">
+  <section class="hero2">
+    <img class="icon" src="/media/pounceterm-icon.png" alt="" width="120" height="120">
+    <p class="eyebrow">A Mac terminal for Claude Code</p>
+    <h1>Run <span class="g">Claude Code</span> in every tab, here and over SSH.</h1>
+    <p class="sub">Start Claude in any tab, even on a remote box. Give each tab its own work or personal sign-in. And one rule holds everywhere: Claude can read freely, but it asks you before it runs anything.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#install">Install with Homebrew</a>
+      <a class="btn" href="/claude">How Claude works here</a>
+    </div>
+    <code class="brewline">brew tap <b>pounceapps/tap</b> &amp;&amp; brew trust <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceterm</b></code>
+    <p class="doclink">Signed and notarized by Apple · no subscription, no account, no telemetry</p>
+  </section>
+  <figure class="hero-vid"><img src="/shots/tiled.png" alt="Three Claude Code sessions tiled in one colour group: one writing a test, one finished, and one asking to run npm test, with 1 needs you in the toolbar" width="1600" height="1028"></figure>
+  <p class="cap">The real app: three Claude sessions in one group. The one on the right is waiting for you, and the toolbar says so.</p>
+</div>
 
-  <h1>The Mac terminal for running <span class="g">Claude Code</span>, here and over SSH.<span class="blink" aria-hidden="true"></span></h1>
-  <p class="sub">Start Claude Code in any tab — even on a remote box. Pick a work or personal identity per tab. And keep one hard rule: <b>reads are free, running asks you first.</b></p>
-
-  <div id="sim-slot" style="margin-top:26px"></div>
-
-  <code class="brewline">brew tap <b>pounceapps/tap</b> &amp;&amp; brew trust <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceterm</b></code>
-  <p class="doclink">Native Wails app · signed and notarized by Apple · no subscription, no accounts, no telemetry. Or download a notarized <a href="https://github.com/pounceapps/downloads/releases" target="_blank" rel="noopener">.dmg</a>.</p>
-
+<div class="band"><div class="wrap">
+  <h2 class="prompt-h">Built around three promises.</h2>
   <div class="pitch">
-    <div class="t-card">
-      <h3>start claude --anywhere</h3>
-      <p>Right-click any tab → Start Claude. Options for model, permissions, MCP connect — with a live preview of the exact command. On an SSH tab it runs on the remote host, and PounceTERM's tools reach back through an automatic reverse tunnel.</p>
+    <div class="t-card"><h3>Start Claude anywhere</h3><p>Right-click any tab and choose Start Claude. Pick the model, the permissions and the profile, and see the exact command before it runs. On an SSH tab, Claude runs on the remote host.</p></div>
+    <div class="t-card"><h3>You hold the gate</h3><p>Claude can read the screen and suggest commands. Running one needs the tab's AI control switch, which is off by default and only you can turn on. Claude Code still asks its own questions in the tab.</p></div>
+    <div class="t-card"><h3>Work and personal, side by side</h3><p>Each Claude profile is its own sign-in. Different tabs can use different accounts at the same time, and the status bar always shows which one a tab is using.</p></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <h2 class="prompt-h">See it work.</h2>
+  <p class="sec-sub">Every picture here is a screenshot of PounceTERM, taken with made-up projects.</p>
+
+  <div class="row2">
+    <div>
+      <p class="eyebrow">Start here</p>
+      <h3>Pick up where you left off.</h3>
+      <p>One search box finds tabs, servers and Claude sessions. Pin the servers and project folders you use most, and your recent Claude sessions are one click away.</p>
+      <a href="/terminal#find">More about finding things →</a>
     </div>
-    <div class="t-card">
-      <h3>you hold the gate</h3>
-      <p>Claude can read the screen and draft commands into your input line. Executing is different: it needs the per-tab <b>AI-control</b> toggle, off by default, that only a human can flip. Claude Code's own permission prompts still ask, right in the terminal.</p>
-    </div>
-    <div class="t-card">
-      <h3>work + personal, side by side</h3>
-      <p>Claude profiles are isolated logins — one email can hold a personal plan and Enterprise orgs, one profile per org. Different tabs run different identities at the same time, and the status bar always says which.</p>
-      <p style="margin-top:8px">Using Claude Desktop and the web too? <a href="https://pounceapps.com/pounceaccounts.html" target="_blank" rel="noopener">PounceAccounts</a> keeps every account apart.</p>
-    </div>
+    <figure class="shot"><img src="/shots/hero.png" alt="The New screen: one search box for tabs, servers and Claude sessions, pinned servers and project folders, and four recent Claude sessions" loading="lazy" width="1600" height="1028"></figure>
   </div>
 
-  <h2 class="prompt-h">ls features/</h2>
-  <p class="sec-sub">Everything ships in the box. Every card links to the full story.</p>
+  <div class="row2 rev">
+    <div>
+      <p class="eyebrow">Start Claude</p>
+      <h3>See the command before it runs.</h3>
+      <p>Choose permissions, a session, a worktree, the profile and the model. The dialog shows the exact command it will run, so nothing is hidden.</p>
+      <ul><li>Manual, Plan, Accept edits and more, colour-coded by risk</li><li>Keep Claude running if you close the tab or quit</li></ul>
+      <a href="/claude#start">More about starting Claude →</a>
+    </div>
+    <figure class="shot"><img src="/shots/start-dialog.png" alt="The Start Claude dialog: Accept edits permissions, New session, Connect PounceTERM MCP, Keep running, the work profile, and the exact command" loading="lazy"></figure>
+  </div>
+
+  <div class="row2">
+    <div>
+      <p class="eyebrow">Claude profiles</p>
+      <h3>One email, many accounts, no signing out.</h3>
+      <p>Make a profile for work, one for personal and one per client. Each keeps its own sign-in, history and settings, and they can run in different tabs at once.</p>
+      <a href="/claude#profiles">More about profiles →</a>
+    </div>
+    <figure class="shot"><img src="/shots/profiles-list.png" alt="The Claude Profiles settings: work, personal and client-acme, each signed in" loading="lazy" width="1600" height="1028"></figure>
+  </div>
+
+  <div class="row2 rev">
+    <div>
+      <p class="eyebrow">Notes</p>
+      <h3>Write to your assistants.</h3>
+      <p>Send a note to any Claude from one panel, and let them write to each other. You see every note.</p>
+      <a href="/claude#notes">More about Notes →</a>
+    </div>
+    <figure class="shot"><img src="/shots/notes.png" alt="The Notes panel beside a Claude tab: two assistants agree on a currency field" loading="lazy" width="1600" height="1028"></figure>
+  </div>
+
+  <div class="row2">
+    <div>
+      <p class="eyebrow">Read what Claude wrote</p>
+      <h3>Plans, rendered.</h3>
+      <p>⌘-click a Markdown file in the output and it opens in a Preview tab, with diagrams, updating as Claude writes. Every real path in the output is a link.</p>
+      <a href="/claude#preview">More about Preview →</a>
+    </div>
+    <figure class="shot"><img src="/shots/preview.png" alt="A Preview tab rendering a Claude-written implementation plan" loading="lazy" width="1600" height="1028"></figure>
+  </div>
+
+  <h2 class="prompt-h">Everything in the box.</h2>
+  <p class="sec-sub">A complete terminal too: SSH, SFTP, themes and more. Every card links to the full story.</p>
   <div class="t-grid">
-    <a class="t-card" href="/claude#start"><h4>Start Claude anywhere</h4><p>Any tab, local or remote — or pin a project folder and start there in one click.</p></a>
-    <a class="t-card" href="/claude#profiles"><h4>Claude profiles</h4><p>Separate logins and orgs per tab. Same email, many organizations — no relogging.</p></a>
-    <a class="t-card" href="/claude#gate"><h4>AI-control gate</h4><p>Suggest vs act is a hard, per-tab, human-only switch. Off by default.</p></a>
-    <a class="t-card" href="/claude#tabs"><h4>Tabs that say what's going on</h4><p>What Claude is working on, in the tab. "needs you" when it's waiting for an answer.</p></a>
-    <a class="t-card" href="/claude#notes"><h4>Notes</h4><p>Write to any of your assistants from one panel, and let them write to each other.</p></a>
+    <a class="t-card" href="/claude#gate"><h4>AI control switch</h4><p>Suggest or act, per tab. Only you can turn it on, and it starts off.</p></a>
+    <a class="t-card" href="/claude#tabs"><h4>Tabs that say what's going on</h4><p>What Claude is working on, in the tab, and "needs you" when it's waiting.</p></a>
     <a class="t-card" href="/terminal#find"><h4>Tabs that come back</h4><p>Restart or update, and your tabs return. Each Claude picks up its conversation.</p></a>
-    <a class="t-card" href="/claude#tunnel"><h4>Remote MCP tunnel</h4><p>Claude on your server reaches PounceTERM through an automatic SSH reverse forward.</p></a>
-    <a class="t-card" href="/claude#preview"><h4>Markdown preview</h4><p>⌘-click the plan Claude just wrote — rendered with Mermaid, live-reloading, read-only.</p></a>
-    <a class="t-card" href="/claude#stats"><h4>Session Stats</h4><p>Open time, output charts, process tree, and which Claude profile runs where.</p></a>
-    <a class="t-card" href="/terminal#tabs"><h4>Tabs, groups &amp; splits</h4><p>Color groups, tiled layouts, broadcast-to-group. A fleet of agents, organized.</p></a>
-    <a class="t-card" href="/terminal#ssh"><h4>SSH + encrypted vault</h4><p>Hosts, identities, known keys — AES-256-GCM, key in your macOS Keychain.</p></a>
-    <a class="t-card" href="/terminal#sftp"><h4>Built-in SFTP</h4><p>Dual-pane file browser with a Quick-Look-style viewer. Reuses the SSH connection.</p></a>
-    <a class="t-card" href="/terminal#copy"><h4>Copy &amp; path links</h4><p>OSC 52 lands in your Mac clipboard; every real path underlines — ⌘-click, or right-click for the menu.</p></a>
-    <a class="t-card" href="/terminal#history"><h4>History you control</h4><p>Delete a command everywhere it lives — ours and your shell's — or make a tab private.</p></a>
-    <a class="t-card" href="/terminal#themes"><h4>Themes &amp; every font</h4><p>Phosphor to pastel, plus every monospace font installed on your Mac.</p></a>
-    <a class="t-card" href="/terminal#sync"><h4>1Password sync</h4><p>Push your theme and fonts to a vault; pull them on your other Mac.</p></a>
+    <a class="t-card" href="/claude#tunnel"><h4>Remote tools</h4><p>Claude on your server reaches PounceTERM's tools through an automatic SSH tunnel.</p></a>
+    <a class="t-card" href="/claude#stats"><h4>Session Stats</h4><p>Open time, output charts, the process tree and which profile runs where.</p></a>
+    <a class="t-card" href="/terminal#tabs"><h4>Tabs, groups and splits</h4><p>Colour groups, tiled layouts and typing to a whole group at once.</p></a>
+    <a class="t-card" href="/terminal#ssh"><h4>SSH and an encrypted vault</h4><p>Hosts, identities and known keys, locked with a key in your Mac's Keychain.</p></a>
+    <a class="t-card" href="/terminal#sftp"><h4>Built-in SFTP</h4><p>A two-pane file browser with a quick viewer, over the same SSH connection.</p></a>
+    <a class="t-card" href="/terminal#copy"><h4>Copy and path links</h4><p>Copies from remote programs land on your Mac. Every real path is a link.</p></a>
+    <a class="t-card" href="/terminal#history"><h4>History you control</h4><p>Delete a command everywhere it's stored, or make a tab private.</p></a>
+    <a class="t-card" href="/terminal#themes"><h4>Themes and every font</h4><p>Dozens of themes, and every monospace font on your Mac.</p></a>
+    <a class="t-card" href="/terminal#sync"><h4>1Password sync</h4><p>Push your theme and fonts to a vault, and pull them on your other Mac.</p></a>
   </div>
 
-  <h2 class="prompt-h">cat use-cases | head -3</h2>
-  <p class="sec-sub">Real workflows, played out in the simulator — <a href="/use-cases">see all five</a>.</p>
-  <div class="pitch">
-    <a class="t-card" href="/use-cases#fix"><h3>ship a fix while Claude runs the tests</h3><p>You review; it types; running the suite still asks. The tab pings you when it's done.</p></a>
-    <a class="t-card" href="/use-cases#orgs"><h3>two orgs, one email, zero relogging</h3><p>Enterprise Claude on the work repo, personal Claude on the side project — different tabs.</p></a>
-    <a class="t-card" href="/use-cases#fleet"><h3>babysit three agents in one group</h3><p>A tiled color group, notifications when a background agent needs you, stats per tab.</p></a>
+  <div class="book">
+    <img src="https://aifromthepartsup.com/img/book-cover.jpg" alt="The cover of AI, from the Parts Up" width="150" loading="lazy">
+    <div>
+      <p class="eyebrow">The book behind the apps</p>
+      <h2>Want to know how Claude Code really works?</h2>
+      <p>The book <i>AI, from the Parts Up</i> by Steve Sparks explains it one part at a time: the model, the prompt, the app around it and the tools it uses. It's written in plain English.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="https://aifromthepartsup.com" target="_blank" rel="noopener">See what's in the book</a></div>
+    </div>
   </div>
 
-  <h2 class="prompt-h">which — works with your stack</h2>
-  <div class="works">
-    <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>
-    <a href="https://docs.claude.com/en/docs/claude-code" target="_blank" rel="noopener">Claude Code docs</a>
-    <a href="https://1password.com" target="_blank" rel="noopener">1Password</a>
-    <a href="https://developer.1password.com/docs/cli/" target="_blank" rel="noopener">1Password CLI</a>
-    <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a>
-    <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>
-  </div>
-
-  <h2 class="prompt-h">screencapture — the real thing</h2>
-  <div class="frow">
-    <figure class="shot"><img src="/shots/hero.png" alt="The New screen: one search box for tabs, servers and Claude sessions, two pinned servers, two pinned project folders, and four recent Claude sessions to pick up" loading="lazy" width="1600" height="1028"><figcaption>pick up where you left off — or click a pinned project to start Claude there</figcaption></figure>
-    <figure class="shot"><img src="/shots/needs.png" alt="Three Claude tabs named for their work. Fix the checkout total says needs you, and Claude is asking to run npm test." loading="lazy" width="1600" height="1028"><figcaption>three agents — and the one that needs you</figcaption></figure>
-  </div>
-
-</div></main>
+  <section id="install">
+    <h2 class="prompt-h">Install it.</h2>
+    <p class="sec-sub">With Homebrew, in one line. For Macs with Apple silicon. Or download a notarized copy from <a href="https://github.com/pounceapps/downloads/releases" target="_blank" rel="noopener">GitHub</a>.</p>
+    <code class="brewline">brew tap <b>pounceapps/tap</b> &amp;&amp; brew trust <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceterm</b></code>
+    <p class="doclink">Works with <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a>, <a href="https://developer.1password.com/docs/cli/" target="_blank" rel="noopener">1Password</a>, <a href="https://brew.sh" target="_blank" rel="noopener">Homebrew</a> and <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a>.</p>
+  </section>
+</div>
+</main>
 
 <footer><div class="wrap">
   <div class="cols">
@@ -128,10 +168,7 @@
   <div class="fine">Native, local, yours.</div>
 </div></footer>
 
-<script src="/scenes/home.js"></script>
-<script src="/sim.js"></script>
 <script src="/copy.js"></script>
 <script src="/lightbox.js"></script>
-<script>PounceSim.mount('#sim-slot', { scene: window.PT_HOME_SCENE, playground: true });</script>
 </body>
 </html>
