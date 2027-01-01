@@ -38,7 +38,7 @@
 </div></nav>
 
 <main><div class="wrap">
-  <h1>claude --first-class<span class="blink" aria-hidden="true"></span></h1>
+  <h1>Claude Code, built in<span class="blink" aria-hidden="true"></span></h1>
   <p class="sub">Most terminals tolerate agents. PounceTERM was built around them — launching, identifying, gating, watching, and measuring Claude Code is all native.</p>
 
   <h2 class="prompt-h" id="start">Start Claude anywhere</h2>
@@ -78,8 +78,6 @@
     </div>
     <figure class="shot"><img src="/shots/profiles-list.png" alt="The Profiles tab: work, personal and client-acme, each with its own colour swatch, Rename, Show in Finder and Remove" loading="lazy" width="1600" height="1028"><figcaption>one colour per identity — pick it, or let the app choose an unused one</figcaption></figure>
   </div>
-  <p class="doclink" style="margin:18px 0 8px">watch it — two orgs, one email, running side by side:</p>
-  <div data-scene="orgs"></div>
 
   <h2 class="prompt-h" id="gate">The AI-control gate</h2>
   <div class="frow">
@@ -87,7 +85,7 @@
       <p>The rule that makes agentic work calm: <b>Claude can look, and Claude can type — but running takes your say-so.</b> Reading the screen and scrollback is free. Drafting a command into your input line is allowed — it sits there until <em>you</em> press Enter. Executing needs the per-tab AI-control toggle: off by default, flipped only by a human (it is deliberately not an MCP tool, so an agent can never grant itself execution), and refused entirely on hosts you mark "never allow AI execution".</p>
       <p class="doclink">Read the docs → <a href="/docs#ai-control">AI control</a> · <a href="/docs#mcp-security">MCP server &amp; security</a></p>
     </div>
-    <div data-scene="gate"></div>
+    <figure class="shot"><img src="/shots/permissions.png" alt="The Permissions picker open: Manual and Plan in green, Auto and Accept edits in amber, Bypass everything in red" loading="lazy"><figcaption>Permissions are colour-coded by risk: green asks, amber acts within limits, red skips every check.</figcaption></figure>
   </div>
 
   <h2 class="prompt-h" id="notes">Notes — write to your assistants</h2>
@@ -161,7 +159,7 @@
   </div>
 
   <h2 class="prompt-h">Try the whole loop</h2>
-  <p class="sec-sub">The <a href="/use-cases">use cases</a> page plays these features as real workflows — or install and run one for real:</p>
+  <p class="sec-sub">See the <a href="/use-cases">use cases</a>, or install it and try it yourself:</p>
   <code class="brewline">brew tap <b>pounceapps/tap</b> &amp;&amp; brew trust <b>pounceapps/tap</b> &amp;&amp; brew install --cask <b>pounceterm</b></code>
 
 </div></main>
@@ -179,16 +177,7 @@
   <div class="fine">Native, local, yours.</div>
 </div></footer>
 
-<script src="/scenes/claude.js"></script>
-<script src="/scenes/usecases.js"></script>
-<script src="/sim.js"></script>
 <script src="/copy.js"></script>
 <script src="/lightbox.js"></script>
-<script>
-  var ALL = Object.assign({}, window.PT_CLAUDE_SCENES, window.PT_SCENES);
-  document.querySelectorAll("[data-scene]").forEach(function (el) {
-    PounceSim.mountWhenVisible(el, { scene: ALL[el.getAttribute("data-scene")], playground: false });
-  });
-</script>
 </body>
 </html>
